@@ -11,10 +11,14 @@ namespace Apos.Tablet {
         /// <param name="api">The API to read from.</param>
         /// <returns>Null when the API isn't available on this machine. A tablet doesn't have to be
         /// plugged in yet.</returns>
+        /// <exception cref="ArgumentException">The handle is zero, or isn't a window on Windows.</exception>
         public static ITablet? Open(nint window, TabletApi api = TabletApi.Auto) {
             if (window == 0) throw new ArgumentException("The window handle is zero.", nameof(window));
 
             if (OperatingSystem.IsWindows()) {
+                // Wintab opens on anything, and then its positions are off.
+                if (!User32.IsWindow(window)) throw new ArgumentException("The handle isn't an HWND.", nameof(window));
+
                 return api switch {
                     TabletApi.Auto => WindowsTablet.TryOpen(window),
                     TabletApi.Wintab => WintabTablet.TryOpen(window),

@@ -44,7 +44,7 @@ namespace Apos.Tablet {
             if (_isDisposed) return;
             _isDisposed = true;
 
-            if (!IsWindow(_window)) return;
+            if (!User32.IsWindow(_window)) return;
             RemovePropW(_window, GestureProperty);
             SetFeedback(true);
 
@@ -263,7 +263,6 @@ namespace Apos.Tablet {
         [DllImport("user32.dll")] private static extern nint GetWindowLongPtrW(nint window, int index);
         [DllImport("user32.dll")] private static extern int GetWindowLongW(nint window, int index);
         [DllImport("user32.dll")] private static extern nint CallWindowProcW(nint previous, nint window, uint message, nint wParam, nint lParam);
-        [DllImport("user32.dll")] private static extern bool IsWindow(nint window);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int SetPropW(nint window, string name, nint value);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern nint RemovePropW(nint window, string name);
         [DllImport("user32.dll")] private static extern int SetWindowFeedbackSetting(nint window, int feedback, uint flags, int size, void* configuration);

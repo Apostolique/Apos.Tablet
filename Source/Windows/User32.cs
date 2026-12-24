@@ -21,5 +21,6 @@ namespace Apos.Tablet {
     internal static partial class User32 {
         [DllImport("user32.dll")] public static extern int ClientToScreen(nint window, ref Point point);
         [DllImport("user32.dll")] public static extern nint GetForegroundWindow();
+        [DllImport("user32.dll")] public static extern bool IsWindow(nint window);
     }
 }
