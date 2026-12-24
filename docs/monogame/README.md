@@ -22,8 +22,10 @@ using System.Runtime.InteropServices;
 public static class NativeWindow {
     /// <summary>Gets the system's window from an SDL one. Zero when it isn't supported.</summary>
     public static nint FromSdl(nint window) {
+        // On Windows, `mgruntime` hides the SDL functions.
         if (OperatingSystem.IsWindows()) return FindOnWindows();
 
+        // This is an `SDL_SysWMinfo`: the SDL version, then the window system at 4 and its handles at 8.
         byte[] info = new byte[128];
         SDL_GetVersion(info);
         if (SDL_GetWindowWMInfo(window, info) == 0) return 0;
@@ -138,7 +140,7 @@ public class Game1 : Game {
 }
 ```
 
-It only draws with a pen. Read [Pen and mouse](../mouse/README.md) to add mouse support. For a full drawing app, you can look at [Mitten](https://github.com/Apostolique/Mitten).
+It only draws with a pen. Read [Pen and mouse](../mouse/README.md) to add mouse support. The repo has a bigger [example](https://github.com/Apostolique/Apos.Tablet/tree/main/Example) with both, for DesktopGL, WindowsDX, Vulkan, DirectX 12, and the browser. For a full drawing app, you can look at [Mitten](https://github.com/Apostolique/Mitten).
 
 ## Follow up
 

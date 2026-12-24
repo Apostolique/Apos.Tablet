@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Example</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ApplicationIcon>../Icon.ico</ApplicationIcon>
+    <ApplicationManifest>../app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MonoGame.Framework.Native" Version="3.8.7-preview.1" />
+    <PackageReference Include="MonoGame.Runtime.Windows.Vulkan" Version="3.8.7-preview.1" Condition="$([MSBuild]::IsOSPlatform('Windows'))" />
+    <PackageReference Include="MonoGame.Runtime.Linux.Vulkan" Version="3.8.7-preview.1" Condition="$([MSBuild]::IsOSPlatform('Linux'))" />
+    <PackageReference Include="MonoGame.Runtime.Mac.Vulkan" Version="3.8.7-preview.1" Condition="$([MSBuild]::IsOSPlatform('OSX'))" />
+    <PackageReference Include="Apos.Input" Version="3.2.2" />
+    <PackageReference Include="Apos.Shapes" Version="0.11.1" />
+
+    <ProjectReference Include="../../../Source/Apos.Tablet.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../../Game/**/*.cs">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Compile>
+    <Content Include="../../Content/*.ttf" Link="Content/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

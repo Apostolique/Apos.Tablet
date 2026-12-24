@@ -69,7 +69,19 @@ Browsers use Pointer Events. Read [Browser](../browser/README.md).
 
 ## See what the pen sends
 
-When something is off, print the packets:
+The repo has an [example](https://github.com/Apostolique/Apos.Tablet/tree/main/Example) that draws with the pen and shows everything it reports. You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) to run it:
+
+```
+git clone https://github.com/Apostolique/Apos.Tablet.git
+cd Apos.Tablet
+dotnet run --project Example/Platforms/DesktopGL
+```
+
+The pen draws in white and the mouse draws in gray. If the pen draws in gray, your app only gets a mouse. On Windows, the 1, 2, and 3 keys switch between the APIs.
+
+It also saves what the pen sends to `tablet.log`. If your tablet doesn't work, you can open an [issue](https://github.com/Apostolique/Apos.Tablet/issues) with that file and the name of your tablet.
+
+In your own app, you can print the packets:
 
 ```csharp
 Console.WriteLine($"{tablet.Api}: {tablet.Name}");
@@ -78,5 +90,3 @@ foreach (TabletPacket packet in tablet.Packets) {
     Console.WriteLine(packet);
 }
 ```
-
-If the pressure changes there, the tablet works and the problem is in how it's drawn. If nothing prints, or if the pressure never changes, you can open an [issue](https://github.com/Apostolique/Apos.Tablet/issues) with the output, the name of your tablet, and your system.
